@@ -32,11 +32,17 @@ if (!fs.existsSync(clipFrom) || !fs.readdirSync(clipFrom).some(f => f.endsWith(c
   process.exit(1)
 }
 
+// MEDIA_ONLY=<file>: copy only the names it lists ({ clips, stills }), for the personal home build
+// (frontend/scripts/home-media-list.mjs). The list goes along as exercise-media/TRIMMED.json, so
+// check-app-media.mjs checks those names and not the whole catalogue.
+const only = process.env.MEDIA_ONLY ? JSON.parse(fs.readFileSync(process.env.MEDIA_ONLY, 'utf8')) : null
+const keep = { '.webp': only && new Set(only.stills), [clipExt]: only && new Set(only.clips) }
 const copyDir = (from, to, ext) => {
   fs.mkdirSync(to, { recursive: true })
   let n = 0
   for (const f of fs.readdirSync(from)) {
     if (!f.endsWith(ext)) continue
+    if (only && !(to.endsWith('still') ? keep['.webp'] : keep[clipExt]).has(f)) continue
     fs.copyFileSync(path.join(from, f), path.join(to, f))
     n++
   }
@@ -46,4 +52,6 @@ const dest = path.join(out, 'exercise-media')
 const stills = copyDir(path.join(media, 'still'), path.join(dest, 'still'), '.webp')
 const clips = copyDir(clipFrom, path.join(dest, 'clip'), clipExt)
 fs.copyFileSync(path.join(media, 'NOTICE.md'), path.join(dest, 'NOTICE.md'))
+if (only) fs.writeFileSync(path.join(dest, 'TRIMMED.json'), JSON.stringify(only) + '\n')
+else fs.rmSync(path.join(dest, 'TRIMMED.json'), { force: true })
 console.log(`media: ${stills} stills, ${clips} animations${appDir ? ' (app size)' : ''} -> ${path.relative(ROOT, out) || out}`)

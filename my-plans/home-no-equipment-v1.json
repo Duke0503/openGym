@@ -1,0 +1,448 @@
+{
+  "opengym_plan": 1,
+  "exported": "2026-12-07",
+  "name": "Home: build muscle + burn fat (no equipment)",
+  "unit": "kg",
+  "week": {
+    "1": [
+      "home-upper-a"
+    ],
+    "2": [
+      "home-lower-a"
+    ],
+    "3": [
+      "home-cardio-hiit"
+    ],
+    "4": [
+      "home-upper-b"
+    ],
+    "5": [
+      "home-lower-b"
+    ],
+    "6": [
+      "home-cardio-easy"
+    ]
+  },
+  "routines": [
+    {
+      "id": "home-upper-a",
+      "name": "Upper A (push + pull)",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0662",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 15,
+          "restSec": 90,
+          "prog": "ladder",
+          "note": "Too hard? Hands on the wall or a table. Too easy? Feet up on the sofa."
+        },
+        {
+          "id": "3381",
+          "sets": 3,
+          "repsMin": 6,
+          "reps": 12,
+          "restSec": 90,
+          "prog": "steady",
+          "note": "Lie under a STURDY table and pull your chest to the edge.",
+          "subs": [
+            "1773"
+          ]
+        },
+        {
+          "id": "2921",
+          "sets": 3,
+          "repsMin": 6,
+          "reps": 10,
+          "restSec": 90,
+          "prog": "ladder"
+        },
+        {
+          "id": "3436",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "restSec": 60,
+          "prog": "steady"
+        },
+        {
+          "id": "0815",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "restSec": 60,
+          "prog": "steady"
+        },
+        {
+          "id": "1246",
+          "sets": 3,
+          "mode": "time",
+          "sec": 20,
+          "restSec": 45,
+          "prog": "time"
+        }
+      ]
+    },
+    {
+      "id": "home-lower-a",
+      "name": "Legs A + core",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "1197",
+          "sets": 4,
+          "repsMin": 15,
+          "reps": 25,
+          "restSec": 90,
+          "prog": "ladder"
+        },
+        {
+          "id": "0612",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 12,
+          "restSec": 90,
+          "prog": "steady",
+          "side": true
+        },
+        {
+          "id": "2471",
+          "sets": 3,
+          "repsMin": 15,
+          "reps": 20,
+          "restSec": 60,
+          "prog": "ladder"
+        },
+        {
+          "id": "0734",
+          "sets": 3,
+          "mode": "time",
+          "sec": 40,
+          "restSec": 60,
+          "prog": "time",
+          "note": "Back flat on the wall, thighs parallel to the floor."
+        },
+        {
+          "id": "3120",
+          "sets": 3,
+          "repsMin": 15,
+          "reps": 25,
+          "restSec": 45,
+          "prog": "steady",
+          "note": "One hand on the wall for balance."
+        },
+        {
+          "id": "0276",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 12,
+          "restSec": 45,
+          "prog": "steady"
+        }
+      ]
+    },
+    {
+      "id": "home-cardio-hiit",
+      "name": "Cardio HIIT (fat burn)",
+      "emoji": "figureRun",
+      "ex": [
+        {
+          "id": "3094",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "0514",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "0630",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "3556",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "3109",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "1160",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "home-upper-b",
+      "name": "Upper B (push + pull)",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "3491",
+          "sets": 3,
+          "repsMin": 6,
+          "reps": 12,
+          "restSec": 90,
+          "prog": "steady",
+          "note": "Feet up the wall, hands on the floor."
+        },
+        {
+          "id": "1773",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "restSec": 60,
+          "prog": "steady",
+          "side": true,
+          "note": "Towel around the handle of a CLOSED, solid door. Lean back and pull."
+        },
+        {
+          "id": "1311",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 15,
+          "restSec": 90,
+          "prog": "steady"
+        },
+        {
+          "id": "10045",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "restSec": 60,
+          "prog": "steady"
+        },
+        {
+          "id": "0283",
+          "sets": 3,
+          "repsMin": 6,
+          "reps": 12,
+          "restSec": 90,
+          "prog": "steady",
+          "subs": [
+            "1174"
+          ]
+        },
+        {
+          "id": "0463",
+          "sets": 3,
+          "mode": "time",
+          "sec": 40,
+          "restSec": 45,
+          "prog": "time"
+        }
+      ]
+    },
+    {
+      "id": "home-lower-b",
+      "name": "Legs B + core",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "3743",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "restSec": 90,
+          "prog": "steady",
+          "side": true,
+          "note": "Back foot on a chair or the sofa."
+        },
+        {
+          "id": "2972",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "restSec": 60,
+          "prog": "steady",
+          "side": true
+        },
+        {
+          "id": "0726",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "restSec": 60,
+          "prog": "steady",
+          "side": true
+        },
+        {
+          "id": "0731",
+          "sets": 2,
+          "mode": "time",
+          "sec": 20,
+          "restSec": 60,
+          "prog": "time",
+          "side": true
+        },
+        {
+          "id": "0872",
+          "sets": 3,
+          "repsMin": 12,
+          "reps": 15,
+          "restSec": 45,
+          "prog": "steady"
+        },
+        {
+          "id": "0715",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "restSec": 30,
+          "prog": "time",
+          "side": true
+        }
+      ]
+    },
+    {
+      "id": "home-cardio-easy",
+      "name": "Cardio + core (quiet)",
+      "emoji": "figureRun",
+      "ex": [
+        {
+          "id": "3636",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "3930",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "3360",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "3699",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "1471",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        }
+      ]
+    }
+  ],
+  "customEx": []
+}

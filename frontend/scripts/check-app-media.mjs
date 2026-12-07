@@ -92,7 +92,14 @@ export function checkAppMedia(dir, exdb) {
   // A build that points the media at a CDN (the demo) has nothing of its own to check.
   if (cfg.clipBase || cfg.stillBase) return []
   const problems = []
-  const { clips, stills } = wantedMedia(exdb, cfg.ext)
+  let { clips, stills } = wantedMedia(exdb, cfg.ext)
+  // A trimmed build (the personal home build, stage-media.mjs MEDIA_ONLY) ships the names it lists.
+  const trimmed = join(dir, 'exercise-media/TRIMMED.json')
+  if (existsSync(trimmed)) {
+    const only = JSON.parse(readFileSync(trimmed, 'utf8'))
+    clips = new Set(only.clips.filter(n => clips.has(n)))
+    stills = new Set(only.stills.filter(n => stills.has(n)))
+  }
   const list = sub => {
     const d = join(dir, sub)
     return existsSync(d) ? new Set(readdirSync(d)) : null

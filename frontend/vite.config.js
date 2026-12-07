@@ -106,7 +106,8 @@ const appVersion = process.env.APP_BUILD ? `${pkgVersion}+${process.env.APP_BUIL
 export default defineConfig({
   // __SEASON_CLOCK__: the seasonal QA date hook (src/lib/season-clock.js), only in a build made
   // with VITE_SEASON_CLOCK=1 for screenshots. false everywhere else, so the hook is compiled out.
-  define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1') },
+  // __HOME_PLAN__: the personal home build (src/lib/home-plan.js), with VITE_HOME_PLAN=1 only.
+  define: { __APP_VERSION__: JSON.stringify(appVersion), __SEASON_CLOCK__: JSON.stringify(process.env.VITE_SEASON_CLOCK === '1'), __HOME_PLAN__: JSON.stringify(process.env.VITE_HOME_PLAN === '1') },
   plugins: [react(), umami, flavor, swStamp, catalogueMedia],
   base: './',
   server: {

@@ -32,6 +32,10 @@ import { DEFAULT_TEMPLATE_ID } from '../lib/structuralBalanceTemplates.js'
 
 import { WC_DEFAULT } from '../lib/workout-controls.js'
 import { sanitizeAccent, NEW_ACCENT } from '../lib/accent.js'
+import { seedHomePlan } from '../lib/home-plan.js'
+/* global __HOME_PLAN__ */
+// The personal home build (lib/home-plan.js): replaced by true or false at build time.
+const HOME_PLAN = typeof __HOME_PLAN__ !== 'undefined' && __HOME_PLAN__ === true
 import { registerExerciseAliases } from '../lib/exercise-aliases.js'
 import { pushSupported, disablePush } from '../lib/push.js'
 
@@ -358,6 +362,8 @@ export function freshState() {
   s.layoutAsk = true
   // The brand's green (1.4.5). DEF stays on the old green, so only a copy made here gets this.
   s.accent = NEW_ACCENT
+  // The home build starts with its plan, a body-weight-only "Home" profile and fewer modules.
+  if (HOME_PLAN) seedHomePlan(s)
   return s
 }
 

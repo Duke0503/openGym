@@ -1,0 +1,641 @@
+{
+  "opengym_plan": 1,
+  "exported": "2026-12-07",
+  "name": "Home v2: every muscle twice a week + cardio (door, towel, chair)",
+  "unit": "kg",
+  "week": {
+    "1": [
+      "home-upper-a"
+    ],
+    "2": [
+      "home-lower-a"
+    ],
+    "3": [
+      "home-cardio-hiit"
+    ],
+    "4": [
+      "home-upper-b"
+    ],
+    "5": [
+      "home-lower-b"
+    ],
+    "6": [
+      "home-cardio-easy"
+    ]
+  },
+  "routines": [
+    {
+      "id": "home-upper-a",
+      "name": "Upper A",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0662",
+          "sets": 3,
+          "repsMin": 6,
+          "reps": 12,
+          "prog": "ladder",
+          "note": "Last 1-2 reps should be hard. Too easy at 12? The app offers a harder version.",
+          "sg": "ua1",
+          "sgName": "Chest + back",
+          "sgRest": 90
+        },
+        {
+          "id": "3506",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Grip both sides of the door frame, lean back, pull your chest to the frame. Feet closer = harder.",
+          "sg": "ua1",
+          "sgName": "Chest + back",
+          "sgRest": 90
+        },
+        {
+          "id": "2921",
+          "sets": 3,
+          "repsMin": 5,
+          "reps": 10,
+          "prog": "ladder",
+          "sg": "ua2",
+          "sgName": "Shoulders + lats",
+          "sgRest": 90
+        },
+        {
+          "id": "3497",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Smooth floor. Press down hard into the towel the whole way.",
+          "sg": "ua2",
+          "sgName": "Shoulders + lats",
+          "sgRest": 90
+        },
+        {
+          "id": "0129",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Hands on the edge of a chair pushed against the wall.",
+          "sg": "ua3",
+          "sgName": "Arms",
+          "sgRest": 75
+        },
+        {
+          "id": "3752",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Your legs resist. Make every rep a hard pull, 2-3 s down.",
+          "sg": "ua3",
+          "sgName": "Arms",
+          "sgRest": 75
+        },
+        {
+          "id": "3741",
+          "sets": 3,
+          "repsMin": 12,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Stand on the towel middle and pull the ends up and out as hard as you can.",
+          "sg": "ua4",
+          "sgName": "Side + rear shoulders",
+          "sgRest": 60
+        },
+        {
+          "id": "4172",
+          "sets": 3,
+          "repsMin": 15,
+          "reps": 20,
+          "prog": "steady",
+          "note": "Squeeze the shoulder blades together and hold 1 s at the top.",
+          "sg": "ua4",
+          "sgName": "Side + rear shoulders",
+          "sgRest": 60
+        },
+        {
+          "id": "0147",
+          "sets": 2,
+          "repsMin": 15,
+          "reps": 20,
+          "prog": "steady",
+          "sg": "ua5",
+          "sgName": "Abs",
+          "sgRest": 45
+        },
+        {
+          "id": "1246",
+          "sets": 2,
+          "mode": "time",
+          "sec": 20,
+          "prog": "time",
+          "sg": "ua5",
+          "sgName": "Abs",
+          "sgRest": 45
+        }
+      ]
+    },
+    {
+      "id": "home-lower-a",
+      "name": "Legs A",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "1197",
+          "sets": 4,
+          "repsMin": 15,
+          "reps": 25,
+          "prog": "ladder",
+          "note": "Slow: 3 s down, 1 s pause at the bottom, stand up fast.",
+          "restSec": 90
+        },
+        {
+          "id": "0612",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 12,
+          "prog": "steady",
+          "side": true,
+          "sg": "la1",
+          "sgName": "Quads + hamstrings",
+          "sgRest": 90
+        },
+        {
+          "id": "3395",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "prog": "steady",
+          "note": "Socks or a towel under the heels on a smooth floor. Keep the hips up.",
+          "sg": "la1",
+          "sgName": "Quads + hamstrings",
+          "sgRest": 90
+        },
+        {
+          "id": "2471",
+          "sets": 3,
+          "repsMin": 15,
+          "reps": 20,
+          "prog": "ladder",
+          "note": "Squeeze 2 s at the top.",
+          "sg": "la2",
+          "sgName": "Glutes + calves",
+          "sgRest": 60
+        },
+        {
+          "id": "3390",
+          "sets": 3,
+          "repsMin": 15,
+          "reps": 20,
+          "prog": "steady",
+          "note": "Balls of the feet on a stair or a thick book, hand on a chair.",
+          "sg": "la2",
+          "sgName": "Glutes + calves",
+          "sgRest": 60
+        },
+        {
+          "id": "0734",
+          "sets": 2,
+          "mode": "time",
+          "sec": 45,
+          "prog": "time",
+          "sg": "la3",
+          "sgName": "Wall finisher",
+          "sgRest": 60
+        },
+        {
+          "id": "8536",
+          "sets": 2,
+          "repsMin": 15,
+          "reps": 20,
+          "prog": "steady",
+          "sg": "la3",
+          "sgName": "Wall finisher",
+          "sgRest": 60
+        },
+        {
+          "id": "0276",
+          "sets": 2,
+          "repsMin": 10,
+          "reps": 12,
+          "prog": "steady",
+          "sg": "la4",
+          "sgName": "Abs",
+          "sgRest": 45
+        },
+        {
+          "id": "0687",
+          "sets": 2,
+          "repsMin": 16,
+          "reps": 24,
+          "prog": "steady",
+          "sg": "la4",
+          "sgName": "Abs",
+          "sgRest": 45
+        }
+      ]
+    },
+    {
+      "id": "home-cardio-hiit",
+      "name": "Cardio HIIT",
+      "emoji": "figureRun",
+      "ex": [
+        {
+          "id": "3094",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "0514",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "0630",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "3556",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "3109",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        },
+        {
+          "id": "1160",
+          "sets": 3,
+          "mode": "time",
+          "sec": 30,
+          "sg": "hiit",
+          "sgName": "HIIT 30/30",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 30,
+            "rest": 30,
+            "rounds": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "home-upper-b",
+      "name": "Upper B",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "0279",
+          "sets": 3,
+          "repsMin": 6,
+          "reps": 12,
+          "prog": "steady",
+          "note": "Feet on a chair or the sofa.",
+          "subs": [
+            "0662"
+          ],
+          "sg": "ub1",
+          "sgName": "Chest + back",
+          "sgRest": 90
+        },
+        {
+          "id": "3506",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Underhand-style: palms facing you on the frame if you can, more biceps.",
+          "sg": "ub1",
+          "sgName": "Chest + back",
+          "sgRest": 90
+        },
+        {
+          "id": "1311",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 15,
+          "prog": "steady",
+          "sg": "ub2",
+          "sgName": "Chest + lats",
+          "sgRest": 90
+        },
+        {
+          "id": "4831",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Kneeling. Press the towel into the floor and pull it back to your knees.",
+          "sg": "ub2",
+          "sgName": "Chest + lats",
+          "sgRest": 90
+        },
+        {
+          "id": "0283",
+          "sets": 3,
+          "repsMin": 5,
+          "reps": 10,
+          "prog": "steady",
+          "subs": [
+            "1174"
+          ],
+          "note": "Can't get 5? Use the knees version.",
+          "sg": "ub3",
+          "sgName": "Arms",
+          "sgRest": 75
+        },
+        {
+          "id": "3830",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "prog": "steady",
+          "sg": "ub3",
+          "sgName": "Arms",
+          "sgRest": 75
+        },
+        {
+          "id": "7745",
+          "sets": 3,
+          "repsMin": 12,
+          "reps": 15,
+          "prog": "steady",
+          "note": "Towel round the handle of a CLOSED door that opens AWAY from you, so pulling holds it shut. Test first.",
+          "sg": "ub4",
+          "sgName": "Rear + side shoulders",
+          "sgRest": 60
+        },
+        {
+          "id": "3852",
+          "sets": 3,
+          "repsMin": 6,
+          "reps": 10,
+          "prog": "steady",
+          "side": true,
+          "sg": "ub4",
+          "sgName": "Rear + side shoulders",
+          "sgRest": 60
+        },
+        {
+          "id": "0872",
+          "sets": 2,
+          "repsMin": 12,
+          "reps": 15,
+          "prog": "steady",
+          "sg": "ub5",
+          "sgName": "Abs",
+          "sgRest": 45
+        },
+        {
+          "id": "0715",
+          "sets": 2,
+          "mode": "time",
+          "sec": 30,
+          "prog": "time",
+          "side": true,
+          "sg": "ub5",
+          "sgName": "Abs",
+          "sgRest": 45
+        }
+      ]
+    },
+    {
+      "id": "home-lower-b",
+      "name": "Legs B",
+      "emoji": "figureStrength",
+      "ex": [
+        {
+          "id": "3743",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "prog": "steady",
+          "side": true,
+          "note": "Back foot on a chair or the sofa. Slow on the way down.",
+          "restSec": 90
+        },
+        {
+          "id": "10916",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "prog": "steady",
+          "side": true,
+          "note": "Hand on the wall if you wobble.",
+          "sg": "lb1",
+          "sgName": "Hamstrings + adductors",
+          "sgRest": 75
+        },
+        {
+          "id": "2972",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "prog": "steady",
+          "side": true,
+          "sg": "lb1",
+          "sgName": "Hamstrings + adductors",
+          "sgRest": 75
+        },
+        {
+          "id": "0726",
+          "sets": 3,
+          "repsMin": 10,
+          "reps": 15,
+          "prog": "steady",
+          "side": true,
+          "sg": "lb2",
+          "sgName": "Glutes + hamstrings",
+          "sgRest": 75
+        },
+        {
+          "id": "3498",
+          "sets": 3,
+          "repsMin": 8,
+          "reps": 12,
+          "prog": "steady",
+          "note": "Heels on a towel: bridge up, slide the feet out and back in.",
+          "sg": "lb2",
+          "sgName": "Glutes + hamstrings",
+          "sgRest": 75
+        },
+        {
+          "id": "10819",
+          "sets": 3,
+          "repsMin": 12,
+          "reps": 20,
+          "prog": "steady",
+          "side": true,
+          "restSec": 45
+        },
+        {
+          "id": "0623",
+          "sets": 2,
+          "repsMin": 12,
+          "reps": 16,
+          "prog": "steady",
+          "sg": "lb3",
+          "sgName": "Abs + lower back",
+          "sgRest": 45
+        },
+        {
+          "id": "0463",
+          "sets": 2,
+          "mode": "time",
+          "sec": 40,
+          "prog": "time",
+          "sg": "lb3",
+          "sgName": "Abs + lower back",
+          "sgRest": 45
+        },
+        {
+          "id": "3436",
+          "sets": 2,
+          "repsMin": 12,
+          "reps": 15,
+          "prog": "steady",
+          "restSec": 45
+        }
+      ]
+    },
+    {
+      "id": "home-cardio-easy",
+      "name": "Cardio (quiet) + core",
+      "emoji": "figureRun",
+      "ex": [
+        {
+          "id": "3636",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "3930",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "3360",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "3699",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        },
+        {
+          "id": "1471",
+          "sets": 4,
+          "mode": "time",
+          "sec": 40,
+          "sg": "easy",
+          "sgName": "Low-impact 40/20",
+          "sgRest": 60,
+          "sgCircuit": {
+            "mode": "intervals",
+            "work": 40,
+            "rest": 20,
+            "rounds": 4
+          }
+        }
+      ]
+    }
+  ],
+  "customEx": []
+}

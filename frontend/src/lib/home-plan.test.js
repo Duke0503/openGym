@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, it, expect } from 'vitest'
 import { freshState } from '../store/useStore.js'
-import { seedHomePlan, homePlanIds } from './home-plan.js'
+import { seedHomePlan, homePlanIds, applyHomePlanUpdate, PLAN_HASH } from './home-plan.js'
 import { EXIDX } from './exercises.js'
 import { isOn } from './modules.js'
 import { ownsNoDumbbells } from './dumbbells.js'
@@ -57,7 +57,53 @@ describe('home build seed (lib/home-plan.js)', () => {
     expect(homePlanIds()).not.toContain('7745')
   })
 
+  it('remembers which version of the plan it loaded', () => {
+    const s = seedHomePlan(freshState())
+    expect(s.homePlan.hash).toBe(PLAN_HASH)
+    expect(s.homePlan.ids).toEqual(s.routines.map(r => r.id))
+  })
+
+  it('an update swaps the plan, keeps workouts, weigh-ins and routines made in the app', () => {
+    const s = seedHomePlan(freshState())
+    const oldIds = s.routines.map(r => r.id)
+    s.routines.push({ id: 'mine', name: 'My stretch', ex: [{ id: '0463', sets: 1, mode: 'time', sec: 60 }] })
+    s.workouts = [{ id: 'w1', date: '2026-12-07', routineId: oldIds[0], entries: [{ id: '0662', sets: [{ reps: 10, done: true }] }] }]
+    s.dayPlan = { '2026-12-09': oldIds[1], '2026-12-10': 'mine' }
+    s.homePlan.hash = 'older'
+    const replaced = applyHomePlanUpdate(s)
+    expect(replaced).toBe(PLAN.routines.length)
+    expect(s.routines.filter(r => oldIds.includes(r.id))).toHaveLength(0)
+    expect(s.routines.map(r => r.name)).toEqual(['My stretch', ...PLAN.routines.map(r => r.name)])
+    expect(s.workouts).toHaveLength(1)
+    expect(s.bodyweight[0].w).toBe(68)
+    expect(s.dayPlan).toEqual({ '2026-12-10': 'mine' })
+    expect(s.homePlan.hash).toBe(PLAN_HASH)
+    const ids = new Set(s.routines.map(r => r.id))
+    Object.values(s.week).forEach(v => v.forEach(id => expect(ids.has(id)).toBe(true)))
+  })
+
+  it('an install from before the plan was remembered (builds 1-2) is swapped by routine name', () => {
+    const s = freshState()
+    s.routines = [{ id: 'a', name: 'Upper A', ex: [] }, { id: 'b', name: 'Mon · Upper A', ex: [] }, { id: 'c', name: 'Mine', ex: [] }]
+    s.week = { 1: ['a'], 2: ['c'] }
+    expect(applyHomePlanUpdate(s)).toBe(2)
+    expect(s.routines.map(r => r.name)).toEqual(['Mine', ...PLAN.routines.map(r => r.name)])
+  })
+
   it('only names catalogue exercises', () => {
     homePlanIds().forEach(id => expect(EXIDX[id], id).toBeTruthy())
+  })
+})
+
+describe('home build updates (lib/update.js)', () => {
+  it('finds the APK and checksum the Home APK workflow publishes', async () => {
+    const { pickApk, compareSemver } = await import('./update.js')
+    const assets = [{ name: 'HomeGym-1.4.6004.apk' }, { name: 'HomeGym-1.4.6004.apk.sha256' }]
+    const { apk, hash } = pickApk(assets, 'standard')
+    expect(apk?.name).toBe('HomeGym-1.4.6004.apk')
+    expect(hash?.name).toBe('HomeGym-1.4.6004.apk.sha256')
+    // The workflow folds the run number into the patch: each build is newer, and so is upstream's next.
+    expect(compareSemver('1.4.6004', '1.4.6003')).toBe(1)
+    expect(compareSemver('1.4.7005', '1.4.6999')).toBe(1)
   })
 })

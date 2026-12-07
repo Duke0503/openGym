@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- The home build: its own name on the home screen. -->
+    <string name="app_name">Home Gym</string>
+    <string name="title_activity_main">Home Gym</string>
+</resources>

@@ -11,7 +11,8 @@ A slim Android app made for my home plan (`PLAN.md`, `home-no-equipment.json`).
 | Equipment | everything | a "Home" profile with **body weight only**, "I own no dumbbells" on |
 | Modules | all on | only Effort (how hard each set was) and Body (weigh-ins); the rest off (Settings → Modules) |
 | Exercise media | 6,554 animations, ~220 MB | **105 animations** (my plan, its swaps and its skill ladders) + pictures of every body-weight exercise: **~21 MB** |
-| Internet | yes, self-updates from GitHub | **none** (the openGym Offline build): no updater, no Play services, no watch apps, no AI coach |
+| Updates | from openGym's releases | from **this repo's** releases: the app checks each time it opens and asks "Update now?" |
+| Inside | Play services, watch and Garmin links, QR scanner | **none of those** (the `home` flavour: F-Droid-slim plus the updater) |
 | Package | `ch.duartesantos.opengym` | `ch.duartesantos.opengym.home`, named **Home Gym**, installs next to anything else |
 
 Everything is still editable in the app: routines, sets, reps, swaps.
@@ -21,8 +22,19 @@ Everything is still editable in the app: routines, sets, reps, swaps.
 - `frontend/src/lib/home-plan.js`: seeds a fresh install with the plan (only when built with `VITE_HOME_PLAN=1`).
 - `frontend/scripts/home-media-list.mjs`: picks the media to ship.
 - `npm run build:home` (in `frontend/`, on Linux/macOS or Git Bash): builds the phone bundle.
+- `frontend/android/app`: the `home` flavour (build.gradle, src/home).
 - `.github/workflows/android-home.yml`: builds, signs and publishes the APK as a GitHub release
-  on every push to the `home` branch, or by hand: **Actions → Home APK → Run workflow**.
+  `v<version>` (with its `.sha256`) on every push to the `home` branch, or by hand:
+  **Actions → Home APK → Run workflow**. Versions fold the run number into the patch: 1.4.6 →
+  1.4.6003 for run 3.
+
+## Updates on the phone
+
+Every time the app opens it asks GitHub for a newer release. If there is one: **Update now** →
+it downloads, checks the checksum, and Android asks you to confirm (Android never lets an app
+from outside a store update itself without that tap). A new plan in the update replaces the plan's
+sessions on the next start; workouts, records and weigh-ins stay. Routines you made yourself in
+the app stay too.
 
 ## Branches
 
@@ -34,8 +46,7 @@ Everything is still editable in the app: routines, sets, reps, swaps.
 1. Edit `my-plans/make-plan.mjs`, then run, from the repo root:
    `node my-plans/make-plan.mjs catalogue/exercises my-plans/home-no-equipment.json`
 2. Copy it into the app: `cp my-plans/home-no-equipment.json frontend/src/lib/home-plan.json`
-3. Commit and push to `home`. The new plan only seeds a **fresh** install; on a phone already in use,
-   import the JSON instead (Plan → ⋯ → Import a plan file).
+3. Commit and push to `home`. The phone gets it with the next update.
 
 ## Signing key (important)
 

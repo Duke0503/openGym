@@ -3,6 +3,8 @@
 //   'play'     Google Play, which updates it (and does not allow an app to update itself)
 //   'fdroid'   F-Droid, which builds it from source and updates it. Nothing from Google Play
 //              services in it: no Wear OS link, and the check-in scanner is the browser's
+//   'home'     the personal home build (lib/home-plan.js): F-Droid's slimness (no Play services,
+//              no ML Kit, no watch link) with the sideloaded APK's updater, from the fork's releases
 //   'offline'  openGym Offline: the F-Droid build without the INTERNET permission, its own package
 //              next to the normal app. Nobody updates it from inside; lib/build-caps.js hides
 //              everything that would need a network
@@ -13,7 +15,7 @@
 import { MOBILE } from './mobile.js'
 import { setOfflineBuild } from './build-caps.js'
 
-const NATIVE = new Set(['play', 'fdroid', 'offline'])
+const NATIVE = new Set(['play', 'fdroid', 'offline', 'home'])
 
 // The Android answer also says whether this build may ask for background location: a Play build
 // made with -PplayWithoutBackgroundLocation (app/build.gradle, Google Play's plan B) can't, so it
@@ -45,9 +47,10 @@ export async function gymReminderBuilt() {
   return (await channelInfo()).gymReminder
 }
 
-// The in-app updater is for the sideloaded APK only.
+// The in-app updater is for the sideloaded APK and the home build.
+export const updatesItself = channel => channel === 'sideload' || channel === 'home'
 export async function selfUpdates() {
-  return (await getChannel()) === 'sideload'
+  return updatesItself(await getChannel())
 }
 
 /** Whether the native (ML Kit) barcode scanner is in this build. The F-Droid build and openGym
@@ -56,7 +59,7 @@ export async function selfUpdates() {
 export async function nativeScanner() {
   if (!MOBILE) return false
   const c = await getChannel()
-  return c !== 'fdroid' && c !== 'offline'
+  return c !== 'fdroid' && c !== 'offline' && c !== 'home'
 }
 
 /** Asks the shell once which build this is and sets lib/build-caps.js from it. main.jsx waits

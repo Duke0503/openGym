@@ -1,11 +1,15 @@
-# The personal home build: openGym Offline (no internet, no updater, no Play services, no watch
-# apps) with the home plan built in and only the exercise media that plan uses
-# (frontend/src/lib/home-plan.js, frontend/scripts/home-media-list.mjs).
+# The personal home build (frontend/src/lib/home-plan.js): the "home" Android flavour, slim like the
+# F-Droid build (no Play services, no ML Kit, no watch apps) with the home plan built in, only the
+# exercise media that plan uses (frontend/scripts/home-media-list.mjs), and the in-app updater
+# pointed at this repository's releases.
 #
-# Runs on every push to the home branch that touches the app or the plan, and by hand (Actions → Home APK →
-# Run workflow). The signed APK is attached to a GitHub release named home-<run number>; install it
-# on the phone from there. Every build is signed with the same key (the HOME_KEYSTORE secrets), so
-# a newer APK installs over the older one and keeps the data.
+# Runs on every push to the home branch that touches the app or the plan, and by hand (Actions →
+# Home APK → Run workflow). Each run publishes a release v<version> with HomeGym-<version>.apk and
+# its .sha256. The app checks for it every time it opens and offers to install it; every build is
+# signed with the same key (the HOME_KEYSTORE secrets), so the update keeps the data.
+#
+# Versions: the upstream version with the run number folded into the patch, 1.4.6 → 1.4.6003 for
+# run 3, so every build is newer than the last, and a merged upstream 1.4.7 (→ 1.4.7004) still is.
 name: Home APK
 
 on:
@@ -51,53 +55,67 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
         working-directory: frontend
 
-      - name: Home plan tests
-        run: npx vitest run src/lib/home-plan.test.js
+      - name: Home build tests
+        run: npx vitest run src/lib/home-plan.test.js src/lib/channel.test.js src/components/WhatsNew.test.jsx src/lib/update.test.js
         working-directory: frontend
 
-      - name: Phone bundle (home plan, trimmed media) + cap sync
+      - name: Version
+        id: v
+        working-directory: frontend
+        run: |
+          base=$(node -p "require('./package.json').version.split(/[-+]/)[0]")
+          IFS=. read -r maj min pat <<<"$base"
+          version="$maj.$min.$((pat * 1000 + GITHUB_RUN_NUMBER))"
+          npm version "$version" --no-git-tag-version --allow-same-version >/dev/null
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Home Gym $version (versionCode $((1000 + GITHUB_RUN_NUMBER)))"
+
+      - name: Phone bundle (home plan, trimmed media, updater on this repo) + cap sync
         run: npm run build:home
         working-directory: frontend
+        env:
+          VITE_UPDATE_REPO: ${{ github.repository }}
 
-      # Its own package and name, so it never collides with openGym or openGym Offline, and a
-      # version code that grows with every run, so each APK installs over the last one.
-      - name: Package name, app name, version
+      - name: Version into the APK
         working-directory: frontend/android/app
         run: |
-          sed -i 's/applicationIdSuffix ".offline"/applicationIdSuffix ".home"/' build.gradle
           sed -i "s/versionCode [0-9]*/versionCode $((1000 + GITHUB_RUN_NUMBER))/" build.gradle
-          sed -i 's/openGym Offline/Home Gym/g' src/offline/res/values/strings.xml
-          grep -n 'applicationIdSuffix ".home"\|versionCode' build.gradle
+          sed -i "s/versionName \"[^\"]*\"/versionName \"${{ steps.v.outputs.version }}\"/" build.gradle
+          grep -n 'versionCode\|versionName' build.gradle
 
       - name: Build the APK
         working-directory: frontend/android
-        run: ./gradlew --no-daemon assembleOfflineRelease
+        run: ./gradlew --no-daemon assembleHomeRelease
 
       - name: Sign
         env:
           KEYSTORE_B64: ${{ secrets.HOME_KEYSTORE_B64 }}
           KEYSTORE_PASS: ${{ secrets.HOME_KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.HOME_KEY_ALIAS }}
+          OUT: HomeGym-${{ steps.v.outputs.version }}.apk
         run: |
           set -euo pipefail
           [ -n "$KEYSTORE_B64" ] || { echo "::error::Set the HOME_KEYSTORE_* secrets first (my-plans/BUILD.md)"; exit 1; }
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/home.jks"
           printf '%s' "$KEYSTORE_PASS" > "$RUNNER_TEMP/pass"
-          APK=$(ls frontend/android/app/build/outputs/apk/offline/release/*.apk | head -1)
+          APK=$(ls frontend/android/app/build/outputs/apk/home/release/*.apk | head -1)
           "$BT/zipalign" -f -p 4 "$APK" "$RUNNER_TEMP/aligned.apk"
           "$BT/apksigner" sign --ks "$RUNNER_TEMP/home.jks" --ks-pass "file:$RUNNER_TEMP/pass" \
-            --ks-key-alias "$KEY_ALIAS" --out "HomeGym-${GITHUB_RUN_NUMBER}.apk" "$RUNNER_TEMP/aligned.apk"
-          "$BT/apksigner" verify "HomeGym-${GITHUB_RUN_NUMBER}.apk"
+            --ks-key-alias "$KEY_ALIAS" --out "$OUT" "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" verify "$OUT"
           rm -f "$RUNNER_TEMP/home.jks" "$RUNNER_TEMP/pass"
-          ls -lh "HomeGym-${GITHUB_RUN_NUMBER}.apk"
+          # The updater only installs an APK whose checksum the release publishes next to it.
+          sha256sum "$OUT" | cut -d' ' -f1 > "$OUT.sha256"
+          ls -lh "$OUT" "$OUT.sha256"
 
       - name: Publish as a release
         env:
           GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.v.outputs.version }}
         run: |
-          size=$(du -h "HomeGym-${GITHUB_RUN_NUMBER}.apk" | cut -f1)
-          gh release create "home-${GITHUB_RUN_NUMBER}" "HomeGym-${GITHUB_RUN_NUMBER}.apk" \
+          size=$(du -h "HomeGym-$V.apk" | cut -f1)
+          gh release create "v$V" "HomeGym-$V.apk" "HomeGym-$V.apk.sha256" \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest \
-            --title "Home Gym build ${GITHUB_RUN_NUMBER}" \
-            --notes "Home plan built in, offline only, ${size}. Install over the previous build; your data stays."
+            --title "Home Gym $V" \
+            --notes "Home plan built in, ${size}. The app offers this update itself when you open it; your workouts stay. Commit: ${GITHUB_SHA::7}"

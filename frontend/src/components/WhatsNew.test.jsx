@@ -6,7 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({ channel: 'sideload', info: { hasUpdate: true, latestVersion: '9.9.9' }, toast: null, openSheet: null }))
 vi.mock('../lib/mobile.js', () => ({ MOBILE: true }))
 vi.mock('../lib/demo.js', () => ({ DEMO: false }))
-vi.mock('../lib/channel.js', () => ({ getChannel: async () => mocks.channel }))
+vi.mock('../lib/channel.js', () => ({ getChannel: async () => mocks.channel, selfUpdates: async () => mocks.channel === 'sideload' || mocks.channel === 'home' }))
 vi.mock('../lib/update.js', async orig => ({ ...(await orig()), checkForUpdate: async () => mocks.info }))
 vi.mock('../store/useUI.js', () => ({ useUI: { getState: () => ({ toast: mocks.toast, openSheet: mocks.openSheet }) } }))
 globalThis.__APP_VERSION__ = '1.4.6'

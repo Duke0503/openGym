@@ -278,7 +278,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
       setAndroid(ok)
       setIos(!ok)
       const channel = ok ? await getChannel() : null
-      const own = channel === 'sideload'
+      const own = channel === 'sideload' || channel === 'home'
       setSelfUpdate(own)
       setPlay(channel === 'play')
       setFdroid(channel === 'fdroid' || channel === 'offline')
@@ -335,6 +335,41 @@ export default function Settings({ page = null, find = null, via = null, entryKe
     setChecking(false)
   }
 
+  // Downloads the release's APK, checks it against its checksum and hands it to the installer.
+  const installUpdate = async () => {
+    // Open a progress sheet
+    let closeProgress = null
+    let setProgress = null
+    useUI.getState().openSheet(close => {
+      closeProgress = close
+      return <DownloadProgress ref={fn => { setProgress = fn }} />
+    }, { locked: true })
+    try {
+      // The release always publishes the checksum next to the APK. Without it the file is
+      // not installed — a sideloaded binary is exactly the thing that should be verified.
+      let expectedHash = null
+      try { expectedHash = await fetchChecksum(updateInfo.hashUrl, updateInfo.hashApiUrl, updateInfo.sumsUrl, updateInfo.sumsApiUrl, updateInfo.apkName) } catch (e) { /* reported below */ }
+      if (!/^[0-9a-f]{64}$/i.test(expectedHash || '')) throw new Error(t('Checksum not available, so not installing'))
+      await downloadAndInstall(updateInfo.apkUrl, expectedHash, (received, total) => {
+        if (setProgress) setProgress(received, total)
+      }, updateInfo.apkApiUrl)
+      if (closeProgress) closeProgress()
+    } catch (e) {
+      if (closeProgress) closeProgress()
+      toast(t('Update failed: {0}', e.message))
+    }
+  }
+
+  // The home build's start-up check (components/WhatsNew.jsx lookOnStart) already asked "Update?"
+  // and comes here with ?install=1: the download starts at once, without asking a second time.
+  const autoInstalled = useRef(false)
+  useEffect(() => {
+    if (autoInstalled.current || page !== 'about' || !updateInfo?.hasUpdate || !updateInfo.apkUrl) return
+    if (!/[?&]install=1\b/.test(window.location.hash || '')) return
+    autoInstalled.current = true
+    installUpdate()
+  }, [page, updateInfo])
+
   const onUpdateRowClick = () => {
     if (!updateInfo?.hasUpdate) return
     if (updateInfo.apkUrl) {
@@ -344,29 +379,7 @@ export default function Settings({ page = null, find = null, via = null, entryKe
         title: t('Update to {0}?', version),
         message: t('The latest version will be downloaded and the installer will open.'),
         confirmText: t('Download & Install'),
-        onConfirm: async () => {
-          // Open a progress sheet
-          let closeProgress = null
-          let setProgress = null
-          useUI.getState().openSheet(close => {
-            closeProgress = close
-            return <DownloadProgress ref={fn => { setProgress = fn }} />
-          }, { locked: true })
-          try {
-            // The release always publishes the checksum next to the APK. Without it the file is
-            // not installed — a sideloaded binary is exactly the thing that should be verified.
-            let expectedHash = null
-            try { expectedHash = await fetchChecksum(updateInfo.hashUrl, updateInfo.hashApiUrl, updateInfo.sumsUrl, updateInfo.sumsApiUrl, updateInfo.apkName) } catch (e) { /* reported below */ }
-            if (!/^[0-9a-f]{64}$/i.test(expectedHash || '')) throw new Error(t('Checksum not available, so not installing'))
-            await downloadAndInstall(updateInfo.apkUrl, expectedHash, (received, total) => {
-              if (setProgress) setProgress(received, total)
-            }, updateInfo.apkApiUrl)
-            if (closeProgress) closeProgress()
-          } catch (e) {
-            if (closeProgress) closeProgress()
-            toast(t('Update failed: {0}', e.message))
-          }
-        },
+        onConfirm: installUpdate,
       })
     } else {
       // Update available but no APK asset — open the releases page

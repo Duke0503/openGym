@@ -5,6 +5,7 @@ import { t } from '../lib/i18n.js'
 import { notesFor, latestNoted, takeWhatsNew, takeUpdateNudge } from '../lib/whats-new.js'
 import { MOBILE } from '../lib/mobile.js'
 import { DEMO } from '../lib/demo.js'
+import { HOME_BUILD } from '../lib/home-plan.js'
 import Icon from './Icon.jsx'
 import { Button } from './ui.jsx'
 
@@ -36,19 +37,31 @@ let looked = false
 /**
  * Home's one look per app start: What's new after an update, else, on the APK that installs its
  * own updates, a word that a newer version is out. Never in the demo or during a workout.
+ * The home build (lib/home-plan.js) opens on Plan, so App runs this for it; it asks "Update now?"
+ * and `goInstall` goes straight to the download (Settings → About with ?install=1).
  */
-export async function lookOnStart(S, goAbout) {
+export async function lookOnStart(S, goAbout, goInstall = goAbout) {
   if (looked || DEMO) return
   looked = true
   if (S?.active) return
   if (takeWhatsNew(S, __APP_VERSION__)) { openWhatsNew(); return }
   if (!MOBILE) return
   try {
-    const { getChannel } = await import('../lib/channel.js')
-    if (await getChannel() !== 'sideload') return
+    const { selfUpdates } = await import('../lib/channel.js')
+    if (!(await selfUpdates())) return
     const { checkForUpdate } = await import('../lib/update.js')
     const info = await checkForUpdate()
     if (!info?.hasUpdate || !takeUpdateNudge(info.latestVersion, __APP_VERSION__)) return
+    if (HOME_BUILD && info.apkUrl) {
+      const { confirmSheet } = await import('../sheets.jsx')
+      confirmSheet({
+        title: t('Update available'),
+        message: t('A new version of the app is ready ({0}). It downloads now, then Android asks you to confirm. Your workouts stay.', info.latestVersion),
+        confirmText: t('Update now'),
+        onConfirm: goInstall,
+      })
+      return
+    }
     useUI.getState().toast(t('openGym {0} is out', info.latestVersion), { action: t('Update'), onAction: goAbout, ms: 8000 })
   } catch { /* offline: next start */ }
 }

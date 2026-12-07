@@ -95,6 +95,16 @@ android {
             buildConfigField "String", "CHANNEL", '"offline"'
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
+        // "home" is the personal home build (lib/home-plan.js, .github/workflows/android-home.yml):
+        // the F-Droid build's slimness (no Play services, no ML Kit, no Garmin) plus the sideloaded
+        // APK's updater (InstallPlugin), checking the fork's own releases (VITE_UPDATE_REPO). Its
+        // own package and name, "Home Gym" (src/home/res).
+        home {
+            dimension = "channel"
+            applicationIdSuffix ".home"
+            buildConfigField "String", "CHANNEL", '"home"'
+            buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
+        }
     }
     // The Wear OS link (WatchBridgePlugin, WatchListenerService) talks to the watch through the
     // Wearable Data Layer of Google Play services: in the APK and the Play build only. The F-Droid
@@ -107,6 +117,9 @@ android {
         play.java.srcDirs += ['src/gms/java', 'src/ciq/java']
         // openGym Offline answers "no watch, no Garmin, no packs, no updater" like F-Droid.
         offline.java.srcDirs += ['src/fdroid/java']
+        // The updater from the sideloaded APK (InstallPlugin, UpdateFile, FlavorPlugins), and the
+        // "no watch, no Garmin" WatchBridgePlugin in src/home (a copy of src/fdroid's).
+        home.java.srcDirs += ['src/sideload/java']
     }
     // Plan B for Google Play's background-location review (docs/APP_STORES.md): with
     // -PplayWithoutBackgroundLocation the Play build leaves out ACCESS_BACKGROUND_LOCATION, so no
@@ -176,7 +189,7 @@ androidComponents {
 // which win over main's).
 def fdroidDroppedPlugins = ['@capacitor-mlkit/barcode-scanning']
 configurations.configureEach { c ->
-    if (c.name.toLowerCase().contains('fdroid') || c.name.toLowerCase().contains('offline')) {
+    if (c.name.toLowerCase().contains('fdroid') || c.name.toLowerCase().contains('offline') || c.name.toLowerCase().startsWith('home')) {
         c.exclude module: 'capacitor-mlkit-barcode-scanning'
     }
 }
@@ -196,8 +209,9 @@ def fdroidPluginList = tasks.register('fdroidCapacitorPlugins') {
 }
 android.sourceSets.fdroid.assets.srcDir(fdroidAssetsDir)
 android.sourceSets.offline.assets.srcDir(fdroidAssetsDir)
+android.sourceSets.home.assets.srcDir(fdroidAssetsDir)
 tasks.configureEach { t ->
-    if (t.name ==~ /(merge|generate)(Fdroid|Offline)\w*Assets|lintVitalAnalyze(Fdroid|Offline)\w*|.*(Fdroid|Offline)\w*Lint\w*/) t.dependsOn fdroidPluginList
+    if (t.name ==~ /(merge|generate)(Fdroid|Offline|Home)\w*Assets|lintVitalAnalyze(Fdroid|Offline|Home)\w*|.*(Fdroid|Offline|Home)\w*Lint\w*/) t.dependsOn fdroidPluginList
 }
 
 // The asset packs themselves, generated on the release machine only (settings.gradle).

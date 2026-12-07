@@ -77,7 +77,8 @@ import PermissionSteps from './views/PermissionSteps.jsx'
 import Home from './views/Home.jsx'
 import { tintCss } from './lib/streak-icons.js'
 import Plan from './views/Plan.jsx'
-import { HOME_BUILD } from './lib/home-plan.js'
+import { HOME_BUILD, homePlanOutdated, applyHomePlanUpdate } from './lib/home-plan.js'
+import { lookOnStart } from './components/WhatsNew.jsx'
 import Workout from './views/Workout.jsx'
 
 // Screens most sessions never open (the Coach, the admin dashboard, photos, measurements, the
@@ -164,6 +165,17 @@ function Shell() {
   setKnownBands(S.bands)
   // Settings → Vibrate, the same way: one page-level switch rather than a check at each buzz.
   useEffect(() => { setVibrate(S.vibrate !== false) }, [S.vibrate])
+  // The home build (lib/home-plan.js): a newer plan that came with an update replaces the old one
+  // (workouts stay), and the start-up look for an update runs here, since it opens on Plan.
+  useEffect(() => {
+    if (!ready || !HOME_BUILD) return
+    if (homePlanOutdated(useStore.getState().S)) {
+      let replaced = 0
+      useStore.getState().update(s => { replaced = applyHomePlanUpdate(s) })
+      if (replaced) useUI.getState().toast(t('Your plan was updated. Your workouts are all still here.'))
+    }
+    lookOnStart(useStore.getState().S, () => navigate('/settings/about'), () => navigate('/settings/about?install=1'))
+  }, [ready])
   // Display and voice, kept in the profile so every device signed in
   // shares them (lib/device-prefs-sync.js): a profile from another device is applied here.
   useEffect(() => { syncPrefs(useStore.getState().S, useStore.getState().update) }, [S.prefs])

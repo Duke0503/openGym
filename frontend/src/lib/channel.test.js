@@ -31,6 +31,14 @@ describe('install channel', () => {
     expect(await selfUpdates()).toBe(true)
   })
 
+  it('the home build updates itself, with no native scanner and no watch link', async () => {
+    h.answer = { channel: 'home' }
+    const { getChannel, selfUpdates, nativeScanner } = await import('./channel.js')
+    expect(await getChannel()).toBe('home')
+    expect(await selfUpdates()).toBe(true)
+    expect(await nativeScanner()).toBe(false)
+  })
+
   it('the Google Play build does not', async () => {
     h.answer = { channel: 'play' }
     const { getChannel, selfUpdates } = await import('./channel.js')

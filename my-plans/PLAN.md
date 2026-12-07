@@ -1,7 +1,7 @@
-# My home plan (v2): every muscle, twice a week, plus cardio
+# My home plan (v3): every muscle, twice a week, plus cardio
 
-**Equipment:** none. Uses a wall, a solid door frame, a closed door with a handle, a towel and a chair or sofa.
-**Level:** 6–15 push-ups. **Schedule:** 6 days × ~40 min. **Focus:** balanced (muscle + fat loss).
+**Equipment:** none. Uses a wall, a towel and a chair or sofa. No door, no table.
+**Me:** 68 kg, 6–15 push-ups. **Schedule:** 6 days × ~40 min. **Focus:** balanced (muscle + fat loss).
 
 App file: `home-no-equipment.json` (the older version is `home-no-equipment-v1.json`).
 Import it in the app: **Plan → ⋯ → Import a plan file**.
@@ -45,7 +45,7 @@ more reps or a harder version. Doing that is what makes bodyweight training work
 | Pair | Exercise | Sets × reps | Rest |
 |---|---|---|---|
 | 1 | A: Push-up | 3 × 6–12 | |
-| | B: Doorway row (grip the frame, lean back, pull) | 3 × 8–15 | 90 s |
+| | B: Superman row with a towel (face down, pull the taut towel to your chest) | 3 × 10–15 | 90 s |
 | 2 | A: Pike push-up (shoulders) | 3 × 5–10 | |
 | | B: Sliding floor pulldown on a towel (lats) | 3 × 10–15 | 90 s |
 | 3 | A: Bench dip on a chair (triceps) | 3 × 8–15 | |
@@ -79,12 +79,12 @@ skaters → burpees. 60 s between rounds. The app's interval timer runs it.
 | Pair | Exercise | Sets × reps | Rest |
 |---|---|---|---|
 | 1 | A: Decline push-up (feet on a chair) | 3 × 6–12 | |
-| | B: Doorway row | 3 × 8–15 | 90 s |
+| | B: Bent-over towel row (pull the towel apart hard all rep) | 3 × 12–15 | 90 s |
 | 2 | A: Wide push-up | 3 × 8–15 | |
 | | B: Kneeling floor pulldown on a towel (lats) | 3 × 10–15 | 90 s |
 | 3 | A: Diamond push-up (or on knees) | 3 × 5–10 | |
 | | B: Lying towel hammer curl | 3 × 10–15 | 75 s |
-| 4 | A: Towel face pull on a closed door | 3 × 12–15 | |
+| 4 | A: Prone Y raise, one arm (face down, thumb up) | 3 × 10–12 each arm | |
 | | B: Plank lateral raise | 3 × 6–10 each side | 60 s |
 | Abs | A: Reverse crunch | 2 × 12–15 | |
 | | B: Side plank | 2 × 30 s each side | 45 s |
@@ -117,18 +117,21 @@ hard sets per week for growth.
 
 | Muscle | Sets | | Muscle | Sets |
 |---|---|---|---|---|
-| Abs / core | 36 | | Quads | 13 |
-| Glutes | 24 | | Front shoulders | 12.5 |
-| Hamstrings | 22 | | Lats | 9 |
-| Upper back | 18 | | Rear shoulders | 8.5 |
+| Abs / core | 36 | | Biceps | 12 |
+| Glutes | 24 | | Rear shoulders | 10 |
+| Hamstrings | 22 | | Lower back | 9 |
+| Upper back | 18 | | Lats | 7.5 |
 | Calves | 15.5 | | Obliques | 7.5 |
-| Biceps | 15 | | Lower back | 7.5 |
 | Chest | 13.5 | | Side shoulders | 6 |
-| Triceps | 13.5 | | Adductors | 4.5 |
+| Triceps | 13.5 | | Traps | 6 |
+| Quads | 13 | | Adductors | 4.5 |
+| Front shoulders | 12.5 | | | |
 
-**Known limits without a bar:** lats and side shoulders are on the low side, because these are
-the hardest muscles to load without equipment. The single best upgrade later is a **doorway pull-up
-bar**. With it, pull-ups replace the floor pulldowns and the lats get proper work.
+**Known limits with no door, no table and no gear:** your back and biceps have nothing to pull
+your body weight against, so they get towel-tension and face-down work instead. It works if you
+pull hard, but it's the weakest part of the plan. The cheapest fix is a **resistance band**
+(a few dollars, no door needed): stand on it and row, curl and raise, a real load that grows
+with you. Lats and side shoulders are lowest (7.5 and 6 sets).
 
 ---
 
@@ -147,15 +150,14 @@ catches up and you come back stronger.
 ## Fat loss and food
 
 - Cardio helps, but **food decides fat loss**: eat a little less than you burn (about 300–500 kcal
-  a day under). Losing about 0.5 % of your body weight a week keeps the muscle.
-- **Protein** builds the muscle: about 1.6–2.2 g per kg of body weight a day, spread over meals.
+  a day under). At 68 kg, aim to lose about **0.3–0.5 kg a week**: faster costs muscle.
+- **Protein** builds the muscle: **about 110–150 g a day** for 68 kg (1.6–2.2 g per kg), spread
+  over 3–4 meals (eggs, chicken, fish, tofu, milk, yogurt, beans).
+- **Water:** about 2.5 L a day, more on the cardio days.
 - Sleep 7–9 hours. Muscles grow while you rest.
 - Weigh yourself in the morning a few times a week; the app's body-weight chart shows the trend.
 
 ## Safety
 
-- **Doorway row:** grip the solid frame, not the door, and start with your feet far from the frame (easier).
-- **Towel face pull:** only on a **closed** door. Stand on the side where the door opens
-  **away from you**, so your pull presses it into the frame instead of pulling it open. Test it with a light pull first.
 - **Chair exercises:** push the chair against a wall so it can't slide.
 - Sharp pain (not muscle burn)? Stop that exercise and swap it.

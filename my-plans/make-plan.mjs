@@ -1,4 +1,4 @@
-// v2: every muscle twice a week, ~10-20 sets per big muscle; door + towel + chair; 6-15 push-ups; balanced.
+// v3: every muscle twice a week, ~10-20 sets per big muscle; towel + chair + wall (no door, no table); 6-15 push-ups; balanced; 68 kg.
 import fs from 'node:fs'
 const [catDir, out] = process.argv.slice(2)
 const cat = id => JSON.parse(fs.readFileSync(`${catDir}/${id}.json`, 'utf8'))
@@ -13,10 +13,10 @@ const hiit = { mode: 'intervals', work: 30, rest: 30, rounds: 3 }
 const easy = { mode: 'intervals', work: 40, rest: 20, rounds: 4 }
 
 const routines = [
-  { id: 'home-upper-a', name: 'Upper A', emoji: 'figureStrength', ex: [
+  { id: 'home-upper-a', name: 'Mon · Upper A', emoji: 'figureStrength', ex: [
     ...SS('ua1', 'Chest + back', 90,
-      R('0662', 3, 6, 12, 'ladder', { note: 'Last 1-2 reps should be hard. Too easy at 12? The app offers a harder version.' }),
-      R('3506', 3, 8, 15, 'steady', { note: 'Grip both sides of the door frame, lean back, pull your chest to the frame. Feet closer = harder.' })),
+      R('0662', 3, 6, 12, 'ladder', { note: 'Warm up 5 min first. Do A then B, then rest. Stop each set 1-2 reps before you fail.' }),
+      R('3559', 3, 10, 15, 'steady', { note: 'Face down, towel taut overhead. Lift the chest, pull the towel to your upper chest, pulling it apart hard.' })),
     ...SS('ua2', 'Shoulders + lats', 90,
       R('2921', 3, 5, 10, 'ladder'),
       R('3497', 3, 10, 15, 'steady', { note: 'Smooth floor. Press down hard into the towel the whole way.' })),
@@ -28,8 +28,8 @@ const routines = [
       R('4172', 3, 15, 20, 'steady', { note: 'Squeeze the shoulder blades together and hold 1 s at the top.' })),
     ...SS('ua5', 'Abs', 45, R('0147', 2, 15, 20), H('1246', 2, 20)),
   ]},
-  { id: 'home-lower-a', name: 'Legs A', emoji: 'figureStrength', ex: [
-    solo(R('1197', 4, 15, 25, 'ladder', { note: 'Slow: 3 s down, 1 s pause at the bottom, stand up fast.' }), 90),
+  { id: 'home-lower-a', name: 'Tue · Legs A', emoji: 'figureStrength', ex: [
+    solo(R('1197', 4, 15, 25, 'ladder', { note: 'Warm up 5 min first. Slow: 3 s down, 1 s pause at the bottom, stand up fast.' }), 90),
     ...SS('la1', 'Quads + hamstrings', 90,
       R('0612', 3, 10, 12, 'steady', { side: true }),
       R('3395', 3, 8, 12, 'steady', { note: 'Socks or a towel under the heels on a smooth floor. Keep the hips up.' })),
@@ -39,13 +39,13 @@ const routines = [
     ...SS('la3', 'Wall finisher', 60, H('0734', 2, 45), R('8536', 2, 15, 20)),
     ...SS('la4', 'Abs', 45, R('0276', 2, 10, 12), R('0687', 2, 16, 24)),
   ]},
-  { id: 'home-cardio-hiit', name: 'Cardio HIIT', emoji: 'figureRun', ex: [
+  { id: 'home-cardio-hiit', name: 'Wed · Cardio HIIT', emoji: 'figureRun', ex: [
     ...['3094', '0514', '0630', '3556', '3109', '1160'].map(id => S(id, 'hiit', 3, hiit, 'HIIT 30/30', 60)),
   ]},
-  { id: 'home-upper-b', name: 'Upper B', emoji: 'figureStrength', ex: [
+  { id: 'home-upper-b', name: 'Thu · Upper B', emoji: 'figureStrength', ex: [
     ...SS('ub1', 'Chest + back', 90,
-      R('0279', 3, 6, 12, 'steady', { note: 'Feet on a chair or the sofa.', subs: ['0662'] }),
-      R('3506', 3, 8, 15, 'steady', { note: 'Underhand-style: palms facing you on the frame if you can, more biceps.' })),
+      R('0279', 3, 6, 12, 'steady', { note: 'Warm up 5 min first. Feet on a chair or the sofa (chair against the wall).', subs: ['0662'] }),
+      R('3828', 3, 12, 15, 'steady', { note: 'Pull the towel APART as hard as you can all rep: that tension is your weight. Squeeze 2 s at the chest.' })),
     ...SS('ub2', 'Chest + lats', 90,
       R('1311', 3, 8, 15),
       R('4831', 3, 10, 15, 'steady', { note: 'Kneeling. Press the towel into the floor and pull it back to your knees.' })),
@@ -53,12 +53,12 @@ const routines = [
       R('0283', 3, 5, 10, 'steady', { subs: ['1174'], note: 'Can\'t get 5? Use the knees version.' }),
       R('3830', 3, 10, 15)),
     ...SS('ub4', 'Rear + side shoulders', 60,
-      R('7745', 3, 12, 15, 'steady', { note: 'Towel round the handle of a CLOSED door that opens AWAY from you, so pulling holds it shut. Test first.' }),
+      R('2940', 3, 10, 12, 'steady', { side: true, note: 'Face down, arm in a Y, thumb up. Lift by squeezing the shoulder blade down and back. Hold 1 s.' }),
       R('3852', 3, 6, 10, 'steady', { side: true })),
     ...SS('ub5', 'Abs', 45, R('0872', 2, 12, 15), H('0715', 2, 30, { side: true })),
   ]},
-  { id: 'home-lower-b', name: 'Legs B', emoji: 'figureStrength', ex: [
-    solo(R('3743', 3, 8, 12, 'steady', { side: true, note: 'Back foot on a chair or the sofa. Slow on the way down.' }), 90),
+  { id: 'home-lower-b', name: 'Fri · Legs B', emoji: 'figureStrength', ex: [
+    solo(R('3743', 3, 8, 12, 'steady', { side: true, note: 'Warm up 5 min first. Back foot on a chair or the sofa. Slow on the way down.' }), 90),
     ...SS('lb1', 'Hamstrings + adductors', 75,
       R('10916', 3, 8, 12, 'steady', { side: true, note: 'Hand on the wall if you wobble.' }),
       R('2972', 3, 8, 12, 'steady', { side: true })),
@@ -69,7 +69,7 @@ const routines = [
     ...SS('lb3', 'Abs + lower back', 45, R('0623', 2, 12, 16), H('0463', 2, 40)),
     solo(R('3436', 2, 12, 15), 45),
   ]},
-  { id: 'home-cardio-easy', name: 'Cardio (quiet) + core', emoji: 'figureRun', ex: [
+  { id: 'home-cardio-easy', name: 'Sat · Quiet cardio + core', emoji: 'figureRun', ex: [
     ...['3636', '3930', '3360', '3699', '1471'].map(id => S(id, 'easy', 4, easy, 'Low-impact 40/20', 60)),
   ]},
 ]
@@ -93,6 +93,6 @@ for (const r of routines) {
 }
 console.log('\nWeekly sets per muscle (direct + half of secondary):')
 console.log(Object.entries(vol).sort((a, b) => b[1] - a[1]).map(([m, v]) => `  ${m.padEnd(16)} ${v}`).join('\n'))
-const plan = { opengym_plan: 1, exported: new Date().toISOString().slice(0, 10), name: 'Home v2: every muscle twice a week + cardio (door, towel, chair)', unit: 'kg', week, routines, customEx: [] }
+const plan = { opengym_plan: 1, exported: new Date().toISOString().slice(0, 10), name: 'Home v3: every muscle twice a week + cardio (towel, chair, wall)', unit: 'kg', week, routines, customEx: [] }
 fs.writeFileSync(out, JSON.stringify(plan, null, 2) + '\n')
 console.log(bad ? `\n${bad} problem(s)` : '\nOK -> ' + out)

@@ -38,8 +38,23 @@ describe('home build seed (lib/home-plan.js)', () => {
     expect(s.equipFilterOn).toBe(true)
     expect(ownsNoDumbbells(s)).toBe(true)
     expect(isOn(s, 'effort')).toBe(true)
+    expect(isOn(s, 'body')).toBe(true)
     expect(isOn(s, 'plates')).toBe(false)
     expect(isOn(s, 'checkin')).toBe(false)
+    expect(isOn(s, 'motivation')).toBe(false)
+  })
+
+  it('starts with the 68 kg weigh-in', () => {
+    const s = seedHomePlan(freshState())
+    expect(s.bodyweight).toHaveLength(1)
+    expect(s.bodyweight[0].w).toBe(68)
+  })
+
+  it('needs no door or table', () => {
+    const text = JSON.stringify(PLAN).toLowerCase()
+    expect(text).not.toMatch(/door|frame|table/)
+    expect(homePlanIds()).not.toContain('3506')
+    expect(homePlanIds()).not.toContain('7745')
   })
 
   it('only names catalogue exercises', () => {

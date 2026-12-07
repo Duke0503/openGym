@@ -1,7 +1,7 @@
 {
   "opengym_plan": 1,
   "exported": "2026-12-07",
-  "name": "Home v2: every muscle twice a week + cardio (door, towel, chair)",
+  "name": "Home v3: every muscle twice a week + cardio (towel, chair, wall)",
   "unit": "kg",
   "week": {
     "1": [
@@ -26,7 +26,7 @@
   "routines": [
     {
       "id": "home-upper-a",
-      "name": "Upper A",
+      "name": "Mon · Upper A",
       "emoji": "figureStrength",
       "ex": [
         {
@@ -35,18 +35,18 @@
           "repsMin": 6,
           "reps": 12,
           "prog": "ladder",
-          "note": "Last 1-2 reps should be hard. Too easy at 12? The app offers a harder version.",
+          "note": "Warm up 5 min first. Do A then B, then rest. Stop each set 1-2 reps before you fail.",
           "sg": "ua1",
           "sgName": "Chest + back",
           "sgRest": 90
         },
         {
-          "id": "3506",
+          "id": "3559",
           "sets": 3,
-          "repsMin": 8,
+          "repsMin": 10,
           "reps": 15,
           "prog": "steady",
-          "note": "Grip both sides of the door frame, lean back, pull your chest to the frame. Feet closer = harder.",
+          "note": "Face down, towel taut overhead. Lift the chest, pull the towel to your upper chest, pulling it apart hard.",
           "sg": "ua1",
           "sgName": "Chest + back",
           "sgRest": 90
@@ -140,7 +140,7 @@
     },
     {
       "id": "home-lower-a",
-      "name": "Legs A",
+      "name": "Tue · Legs A",
       "emoji": "figureStrength",
       "ex": [
         {
@@ -149,7 +149,7 @@
           "repsMin": 15,
           "reps": 25,
           "prog": "ladder",
-          "note": "Slow: 3 s down, 1 s pause at the bottom, stand up fast.",
+          "note": "Warm up 5 min first. Slow: 3 s down, 1 s pause at the bottom, stand up fast.",
           "restSec": 90
         },
         {
@@ -240,7 +240,7 @@
     },
     {
       "id": "home-cardio-hiit",
-      "name": "Cardio HIIT",
+      "name": "Wed · Cardio HIIT",
       "emoji": "figureRun",
       "ex": [
         {
@@ -337,7 +337,7 @@
     },
     {
       "id": "home-upper-b",
-      "name": "Upper B",
+      "name": "Thu · Upper B",
       "emoji": "figureStrength",
       "ex": [
         {
@@ -346,7 +346,7 @@
           "repsMin": 6,
           "reps": 12,
           "prog": "steady",
-          "note": "Feet on a chair or the sofa.",
+          "note": "Warm up 5 min first. Feet on a chair or the sofa (chair against the wall).",
           "subs": [
             "0662"
           ],
@@ -355,12 +355,12 @@
           "sgRest": 90
         },
         {
-          "id": "3506",
+          "id": "3828",
           "sets": 3,
-          "repsMin": 8,
+          "repsMin": 12,
           "reps": 15,
           "prog": "steady",
-          "note": "Underhand-style: palms facing you on the frame if you can, more biceps.",
+          "note": "Pull the towel APART as hard as you can all rep: that tension is your weight. Squeeze 2 s at the chest.",
           "sg": "ub1",
           "sgName": "Chest + back",
           "sgRest": 90
@@ -411,12 +411,13 @@
           "sgRest": 75
         },
         {
-          "id": "7745",
+          "id": "2940",
           "sets": 3,
-          "repsMin": 12,
-          "reps": 15,
+          "repsMin": 10,
+          "reps": 12,
           "prog": "steady",
-          "note": "Towel round the handle of a CLOSED door that opens AWAY from you, so pulling holds it shut. Test first.",
+          "side": true,
+          "note": "Face down, arm in a Y, thumb up. Lift by squeezing the shoulder blade down and back. Hold 1 s.",
           "sg": "ub4",
           "sgName": "Rear + side shoulders",
           "sgRest": 60
@@ -457,7 +458,7 @@
     },
     {
       "id": "home-lower-b",
-      "name": "Legs B",
+      "name": "Fri · Legs B",
       "emoji": "figureStrength",
       "ex": [
         {
@@ -467,7 +468,7 @@
           "reps": 12,
           "prog": "steady",
           "side": true,
-          "note": "Back foot on a chair or the sofa. Slow on the way down.",
+          "note": "Warm up 5 min first. Back foot on a chair or the sofa. Slow on the way down.",
           "restSec": 90
         },
         {
@@ -556,7 +557,7 @@
     },
     {
       "id": "home-cardio-easy",
-      "name": "Cardio (quiet) + core",
+      "name": "Sat · Quiet cardio + core",
       "emoji": "figureRun",
       "ex": [
         {

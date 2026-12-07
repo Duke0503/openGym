@@ -6,9 +6,10 @@ A slim Android app made for my home plan (`PLAN.md`, `home-no-equipment.json`).
 
 | | openGym APK | Home Gym |
 |---|---|---|
-| Plan | pick one yourself | **my home plan is loaded on first start**, weekdays set |
+| Plan | pick one yourself | **my home plan is loaded on first start**, weekdays set; the app **opens on the Plan page** |
+| Body weight | enter it yourself | starts with my **68 kg** weigh-in |
 | Equipment | everything | a "Home" profile with **body weight only**, "I own no dumbbells" on |
-| Modules | all on | Effort, Body (weigh-ins) and Motivation (streaks) on; the rest off (Settings → Modules) |
+| Modules | all on | only Effort (how hard each set was) and Body (weigh-ins); the rest off (Settings → Modules) |
 | Exercise media | 6,554 animations, ~220 MB | **105 animations** (my plan, its swaps and its skill ladders) + pictures of every body-weight exercise: **~21 MB** |
 | Internet | yes, self-updates from GitHub | **none** (the openGym Offline build): no updater, no Play services, no watch apps, no AI coach |
 | Package | `ch.duartesantos.opengym` | `ch.duartesantos.opengym.home`, named **Home Gym**, installs next to anything else |
